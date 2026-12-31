@@ -17,6 +17,19 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
  .level-picker{margin-top:21px}.level-picker h3{color:#ffe29b;margin:0 0 9px;font:800 13px monospace;letter-spacing:.15em}.level-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.level-choice{padding:11px;text-align:left}.level-choice b{font-size:16px;display:block;color:#ffe8a2}.level-choice span{font:700 10px monospace;color:#8fe9bf;display:block;margin:4px 0}.level-choice small{font-size:11px;color:#b6c6dc;display:block}.level-choice.selected{border:2px solid #86f6b3;box-shadow:0 0 0 2px #60e9b530}.tutorial-box{background:#091327;border:1px solid #62718f;padding:12px;border-radius:9px;margin-bottom:18px}.tutorial-box video{width:100%;max-height:460px;aspect-ratio:16/9;display:block;background:#050a15;border-radius:6px}.tutorial-actions{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}.tutorial-box p{margin:9px 0 0}.mission span{line-height:1.55}.menu .brand{letter-spacing:-.08em}@media(max-width:620px){.level-choice{padding:7px}.level-choice b{font-size:12px}.level-choice small{font-size:10px}.level-choice span{font-size:9px}.tutorial-box{padding:7px}}
 </style>
+
+<style>
+#phone-rotate-notice {display:none}
+html.phone-portrait #phone-rotate-notice {
+ display:flex;position:fixed;inset:0;z-index:2147483647;
+ background:#070b16;color:#ffe183;align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;padding:24px;gap:16px;
+}
+html.phone-portrait {overflow:hidden}
+html.phone-portrait #app {visibility:hidden}
+#phone-rotate-notice strong {font-size:26px}
+#phone-rotate-notice p {color:#dbe4f4;max-width:320px;margin:0}
+</style>
 </head>
 <body><div id="app"><div class="shell">
 <section id="home" class="screen menu">
@@ -333,7 +346,29 @@ for(const b of document.querySelectorAll('[data-key]')){b.addEventListener('poin
 canvas.addEventListener('pointerdown',()=>{if(mode==='play')focusArena()});
 window.addEventListener('blur',()=>{clearInputs();if(current==='game'&&mode==='play')pauseMenu()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInputs();if(current==='game'&&mode==='play')pauseMenu()}updateAudio()});
-let last=performance.now(),acc=0;function frame(now){let delta=clamp((now-last)/1000,0,.12);last=now;if(current==='game'&&mode==='play'){acc+=delta;while(acc>=1/120){physics(1/120);acc-=1/120;if(mode!=='play'){acc=0;break}}draw();updateHud()}else{acc=0;if(current==='game'&&run)updateHud()}requestAnimationFrame(frame)}
+let last=performance.now(),acc=0;function frame(now){let delta=clamp((now-last)/1000,0,.12);last=now;if(current==='game'&&mode==='play'&&!document.documentElement.classList.contains('phone-portrait')){acc+=delta;while(acc>=1/120){physics(1/120);acc-=1/120;if(mode!=='play'){acc=0;break}}draw();updateHud()}else{acc=0;if(current==='game'&&run)updateHud()}requestAnimationFrame(frame)}
 // Public game state is kept local to this page; no network or account required.
 showScreen('home');setLabels();requestAnimationFrame(frame);
-</script></body></html>
+</script>
+<div id="phone-rotate-notice" role="status">
+ <span aria-hidden="true" style="font-size:54px">↻</span>
+ <strong>Rotate your phone</strong>
+ <p>Time Thief is designed for landscape play on phones. Turn your phone sideways to continue.</p>
+</div>
+<script>
+(function(){
+ const phone = /iPhone|iPod|Android.*Mobile|Windows Phone/i.test(navigator.userAgent)
+   || navigator.userAgentData?.mobile === true;
+ const portrait = matchMedia('(orientation: portrait)');
+ function sync(){
+   const blocked = phone && portrait.matches;
+   document.documentElement.classList.toggle('phone-portrait',blocked);
+   document.getElementById('app').inert = blocked;
+ }
+ sync();
+ if(portrait.addEventListener) portrait.addEventListener('change',sync);
+ else portrait.addListener(sync);
+ window.addEventListener('resize',sync);
+})();
+</script>
+</body></html>

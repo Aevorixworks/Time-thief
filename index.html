@@ -17,20 +17,30 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
  .level-picker{margin-top:21px}.level-picker h3{color:#ffe29b;margin:0 0 9px;font:800 13px monospace;letter-spacing:.15em}.level-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.level-choice{padding:11px;text-align:left}.level-choice b{font-size:16px;display:block;color:#ffe8a2}.level-choice span{font:700 10px monospace;color:#8fe9bf;display:block;margin:4px 0}.level-choice small{font-size:11px;color:#b6c6dc;display:block}.level-choice.selected{border:2px solid #86f6b3;box-shadow:0 0 0 2px #60e9b530}.tutorial-box{background:#091327;border:1px solid #62718f;padding:12px;border-radius:9px;margin-bottom:18px}.tutorial-box video{width:100%;max-height:460px;aspect-ratio:16/9;display:block;background:#050a15;border-radius:6px}.tutorial-actions{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}.tutorial-box p{margin:9px 0 0}.mission span{line-height:1.55}.menu .brand{letter-spacing:-.08em}@media(max-width:620px){.level-choice{padding:7px}.level-choice b{font-size:12px}.level-choice small{font-size:10px}.level-choice span{font-size:9px}.tutorial-box{padding:7px}}
 </style>
-
 <style>
-#phone-rotate-notice {display:none}
-html.phone-portrait #phone-rotate-notice {
- display:flex;position:fixed;inset:0;z-index:2147483647;
- background:#070b16;color:#ffe183;align-items:center;justify-content:center;
- flex-direction:column;text-align:center;padding:24px;gap:16px;
-}
-html.phone-portrait {overflow:hidden}
-html.phone-portrait #app {visibility:hidden}
-#phone-rotate-notice strong {font-size:26px}
-#phone-rotate-notice p {color:#dbe4f4;max-width:320px;margin:0}
-</style>
-</head>
+#phone-rotate-notice{display:none}
+html.phone-portrait #phone-rotate-notice{display:flex;position:fixed;inset:0;z-index:2147483647;background:#070b16;color:#ffe183;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;gap:12px}
+html.phone-portrait #app{visibility:hidden}
+html.phone-layout,html.phone-layout body{width:100%;height:var(--phone-h,100dvh);min-height:0;overflow:hidden}
+html.phone-layout body{display:block}
+html.phone-layout #app{width:100%;max-width:none;height:100%;margin:0;padding:0}
+html.phone-layout .shell{height:100%;border:0;border-radius:0;box-shadow:none}
+html.phone-layout .footer{display:none}
+html.phone-layout .screen:not([hidden]){height:100%;overflow:auto;min-height:0}
+html.phone-layout #game:not([hidden]){display:flex;flex-direction:column;overflow:hidden}
+html.phone-layout .gamebar{flex:none;padding:3px max(8px,env(safe-area-inset-right)) 3px max(8px,env(safe-area-inset-left));grid-template-columns:1fr 1.1fr 1fr;gap:6px}
+html.phone-layout .timebox{padding:2px 6px;grid-template-columns:44px 1fr}
+html.phone-layout .meter,html.phone-layout .meter svg{width:44px;height:35px}
+html.phone-layout .arena-wrap{flex:1;min-height:0;width:100%}
+html.phone-layout #arena{width:100%;height:100%;aspect-ratio:auto}
+html.phone-layout .touchbar{flex:none;padding:4px max(8px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+html.phone-layout .touchbar button{height:34px}
+html.phone-layout .menu{min-height:0;grid-template-columns:1fr 1fr;padding:12px 24px}
+html.phone-layout .hero-art{display:none}
+html.phone-layout .brand{font-size:clamp(40px,8vw,70px)}
+html.phone-layout .menu-right{gap:5px}
+html.phone-layout .menu-right button{min-height:30px;padding:4px 8px}
+</style></head>
 <body><div id="app"><div class="shell">
 <section id="home" class="screen menu">
  <div><div class="kicker">THE CHRONICLE • SOLO ADVENTURE</div><div class="brand"><span>TIME</span><span>THIEF<span style="display:inline;font-size:.5em;vertical-align:middle">⌛</span></span></div><p class="subtitle">STEAL. SURVIVE. ESCAPE.</p><p class="tagline">Time is your life. Explore forgotten worlds, take time from enemies and find the way out before your clock stops.</p><canvas id="heroArt" class="hero-art" width="176" height="120" aria-hidden="true"></canvas></div>
@@ -349,26 +359,26 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInput
 let last=performance.now(),acc=0;function frame(now){let delta=clamp((now-last)/1000,0,.12);last=now;if(current==='game'&&mode==='play'&&!document.documentElement.classList.contains('phone-portrait')){acc+=delta;while(acc>=1/120){physics(1/120);acc-=1/120;if(mode!=='play'){acc=0;break}}draw();updateHud()}else{acc=0;if(current==='game'&&run)updateHud()}requestAnimationFrame(frame)}
 // Public game state is kept local to this page; no network or account required.
 showScreen('home');setLabels();requestAnimationFrame(frame);
-</script>
-<div id="phone-rotate-notice" role="status">
- <span aria-hidden="true" style="font-size:54px">↻</span>
- <strong>Rotate your phone</strong>
- <p>Time Thief is designed for landscape play on phones. Turn your phone sideways to continue.</p>
-</div>
+</script><div id="phone-rotate-notice" role="status"><strong style="font-size:26px">↻ Rotate your phone</strong><span>Turn your phone sideways to play Time Thief.</span></div>
 <script>
 (function(){
- const phone = /iPhone|iPod|Android.*Mobile|Windows Phone/i.test(navigator.userAgent)
-   || navigator.userAgentData?.mobile === true;
- const portrait = matchMedia('(orientation: portrait)');
+ const phone=/iPhone|iPod|Android.*Mobile|Windows Phone/i.test(navigator.userAgent)||navigator.userAgentData?.mobile===true;
+ if(!phone)return;
+ const root=document.documentElement, app=document.getElementById('app');
+ const mq=matchMedia('(orientation: portrait)');
  function sync(){
-   const blocked = phone && portrait.matches;
-   document.documentElement.classList.toggle('phone-portrait',blocked);
-   document.getElementById('app').inert = blocked;
+   const portrait=mq.matches;
+   root.classList.toggle('phone-portrait',portrait);
+   root.classList.toggle('phone-layout',!portrait);
+   root.style.setProperty('--phone-h',Math.round(window.visualViewport?.height||window.innerHeight)+'px');
+   app.inert=portrait;
+   if(!portrait)window.scrollTo(0,0);
  }
- sync();
- if(portrait.addEventListener) portrait.addEventListener('change',sync);
- else portrait.addListener(sync);
- window.addEventListener('resize',sync);
+ function refresh(){sync();requestAnimationFrame(sync);setTimeout(sync,250);}
+ if(mq.addEventListener)mq.addEventListener('change',refresh);else mq.addListener(refresh);
+ window.addEventListener('resize',refresh);
+ window.addEventListener('orientationchange',refresh);
+ window.visualViewport?.addEventListener('resize',sync);
+ refresh();
 })();
-</script>
-</body></html>
+</script></body></html>

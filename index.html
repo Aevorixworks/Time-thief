@@ -16,31 +16,116 @@
 @media(max-width:600px) and (orientation:portrait){.arena-wrap:has(.overlay:not([hidden])){min-height:285px}.arena-wrap:has(.overlay:not([hidden])) #arena{position:absolute;inset:0;height:100%;object-fit:cover}.modal{max-height:100%;width:min(95%,420px)}.modal .hintbox{font-size:10px;padding:7px;margin:5px 0}.modal .kicker{font-size:9px}.hero-art{right:6px;top:135px;width:105px;height:80px}.tagline{max-width:72%}} @media(max-height:580px) and (orientation:landscape){#app{width:min(95vw,calc((100dvh - 100px)*2));margin:3px auto}.gamebar{padding:4px 8px}.timebox{padding:2px 7px}.meter,.meter svg{height:38px}.touchbar{padding:4px}.touchbar button{height:30px}.footer{display:none}.menu{min-height:0;padding:16px;grid-template-columns:1fr 1fr}.menu-right button{min-height:35px;padding:5px 8px}.brand{font-size:55px}.hero-art{display:none}.subscreen{min-height:0;padding:12px}.screenhead{margin-bottom:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
  .level-picker{margin-top:21px}.level-picker h3{color:#ffe29b;margin:0 0 9px;font:800 13px monospace;letter-spacing:.15em}.level-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.level-choice{padding:11px;text-align:left}.level-choice b{font-size:16px;display:block;color:#ffe8a2}.level-choice span{font:700 10px monospace;color:#8fe9bf;display:block;margin:4px 0}.level-choice small{font-size:11px;color:#b6c6dc;display:block}.level-choice.selected{border:2px solid #86f6b3;box-shadow:0 0 0 2px #60e9b530}.tutorial-box{background:#091327;border:1px solid #62718f;padding:12px;border-radius:9px;margin-bottom:18px}.tutorial-box video{width:100%;max-height:460px;aspect-ratio:16/9;display:block;background:#050a15;border-radius:6px}.tutorial-actions{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}.tutorial-box p{margin:9px 0 0}.mission span{line-height:1.55}.menu .brand{letter-spacing:-.08em}@media(max-width:620px){.level-choice{padding:7px}.level-choice b{font-size:12px}.level-choice small{font-size:10px}.level-choice span{font-size:9px}.tutorial-box{padding:7px}}
+/* Responsive layout: full viewport, no forced orientation. */
+:root{--screen-w:100vw;--screen-h:100vh}
+@supports(height:100dvh){:root{--screen-h:100dvh}}
+html,body{width:100%;height:100%;min-height:0;overflow:hidden;overscroll-behavior:none;background:#0b1324}
+body{display:block}
+#app,#app:fullscreen{width:var(--screen-w);height:var(--screen-h);max-width:none;margin:0;position:relative;overflow:hidden;background:#0b1324;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.shell{height:100%;width:100%;border:0;border-radius:0;box-shadow:none;overflow:hidden;min-width:0}
+.screen:not([hidden]){width:100%;height:100%;min-height:0;min-width:0}
+.footer{display:none}
+#home{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);padding:clamp(14px,4vw,64px);gap:clamp(10px,3vw,40px);align-items:center;overflow:auto;overscroll-behavior:contain}
+#home>div{min-width:0}
+#home .brand{font-size:clamp(56px,min(11vw,18vh),144px);margin:8px 0 18px}
+#home .hero-art{position:static;width:clamp(100px,22vw,245px);height:auto;display:block;opacity:1}
+#home .tagline{max-width:40ch;margin:8px 0;font-size:clamp(12px,1.5vw,16px)}
+#home .menu-right{width:100%;max-width:480px;justify-self:center;gap:clamp(5px,1.5vh,12px)}
+#home .menu-right button{min-height:clamp(34px,7vh,55px);padding:7px 12px;font-size:clamp(12px,1.6vw,18px)}
+#home .smallmenu button{font-size:clamp(11px,1.4vw,14px);min-height:32px}
+.subscreen{overflow:auto;overscroll-behavior:contain;padding:clamp(12px,2.5vw,30px)}
+.screenhead{gap:10px;flex-wrap:wrap;margin-bottom:clamp(10px,2vh,25px)}
+.screenhead>div{min-width:0}
+.screenhead h2{overflow-wrap:anywhere}
+.cards,.level-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.skin-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.worldcard,.skincard,.level-choice{min-width:0;overflow-wrap:anywhere}
+.settings,.guide{grid-template-columns:repeat(2,minmax(0,1fr))}
+.setting{min-width:0}
+#game:not([hidden]){display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);position:relative;overflow:hidden;background:#0c172b}
+#game .gamebar{min-width:0;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:clamp(4px,1vw,12px);padding:clamp(4px,1vh,10px) clamp(5px,1vw,14px)}
+#game .timebox{min-width:0;grid-template-columns:auto minmax(0,1fr)}
+#game .gbar-right{min-width:0;gap:4px}
+#game .arena-wrap{display:grid;place-items:center;min-height:0;min-width:0;overflow:hidden;background:radial-gradient(ellipse at center,#172b40,#0c172b)}
+#game #arena{position:static;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;min-height:0;min-width:0}
+#game .touchbar{min-width:0;padding:clamp(5px,1vh,12px);gap:4px}
+#game .touchbar>div{min-width:0;gap:5px}
+#game .touchbar button{min-width:44px;min-height:44px;height:clamp(44px,7vh,66px);padding:4px 12px;font-size:clamp(12px,1.5vw,16px)}
+#game .overlay{position:absolute;inset:0;z-index:10;overflow:hidden}
+#game .modal{max-height:100%;overflow:auto}
+html[data-layout="portrait"] #home{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;align-content:center;gap:12px;padding:clamp(12px,4vw,30px)}
+html[data-layout="portrait"] #home .brand{font-size:clamp(48px,min(19vw,14vh),110px);margin:5px 0 12px}
+html[data-layout="portrait"] #home .hero-art{width:clamp(70px,30vw,180px);height:auto;margin:3px 0}
+html[data-layout="portrait"] #home .menu-right{max-width:none;gap:clamp(4px,1vh,9px)}
+html[data-layout="portrait"] #home .menu-right button{min-height:clamp(30px,6vh,52px);font-size:clamp(12px,3.5vw,17px)}
+html[data-layout="portrait"] #home .smallmenu button{min-height:30px;font-size:12px}
+html[data-layout="portrait"] #home .tagline{font-size:clamp(11px,3.2vw,15px);max-width:48ch}
+html[data-layout="portrait"] #home .subtitle{font-size:12px;margin-bottom:5px}
+html[data-layout="portrait"] #game:not([hidden]){grid-template-rows:auto minmax(0,1fr) auto}
+html[data-layout="portrait"] #game .gamebar{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:5px}
+html[data-layout="portrait"] #game .gbar-right{grid-column:1/-1;justify-content:space-between}
+html[data-layout="portrait"] #game .game-title{font-size:clamp(13px,4vw,19px)}
+html[data-layout="portrait"] #game .timeInfo strong{font-size:clamp(18px,5.6vw,32px)}
+html[data-layout="portrait"] #game .timeInfo small{letter-spacing:0}
+html[data-layout="portrait"] #game .arena-wrap{position:static;display:flex;flex-direction:column;justify-content:center}
+html[data-layout="portrait"] #game .mission{position:static;order:-1;display:flex;width:100%;padding:6px;gap:5px}
+html[data-layout="portrait"] #game #arena{width:100%;height:auto;aspect-ratio:2/1;max-height:100%;flex-shrink:1;object-fit:contain}
+html[data-layout="portrait"] #game .touchbar{display:grid;grid-template-columns:1fr 1fr;min-height:clamp(75px,14vh,125px);align-items:stretch;padding:10px}
+html[data-layout="portrait"] #game .touchbar>div{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:5px}
+html[data-layout="portrait"] #game .touchbar button{height:100%;min-width:0;min-height:44px;padding:4px;font-size:12px}
+html[data-layout="portrait"] #game .touchbar button small{font-size:8px}
+html[data-layout="portrait"] #game .overlay{inset:0;padding:12px}
+html[data-layout="portrait"] .skin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-layout="portrait"] .settings,html[data-layout="portrait"] .guide{grid-template-columns:minmax(0,1fr)}
+
+
+html[data-layout="portrait"][data-short="true"] #home{grid-template-rows:auto auto;gap:5px;padding:10px}
+html[data-layout="portrait"][data-short="true"] #home .hero-art{display:none}
+html[data-layout="portrait"][data-short="true"] #home .brand{font-size:clamp(36px,10vh,60px);margin:5px 0}
+html[data-layout="portrait"][data-short="true"] #home .kicker{font-size:9px}
+html[data-layout="portrait"][data-short="true"] #home .tagline{margin:3px 0}
+html[data-layout="portrait"][data-short="true"] #home .menu-right{gap:4px}
+html[data-layout="portrait"][data-short="true"] #home .menu-right button{min-height:29px;padding:4px 8px}
+html[data-layout="portrait"][data-short="true"] #home .menu-note{margin-top:0}
+
+
+html[data-layout="landscape"][data-short="true"] #home{padding:clamp(8px,2.5vw,24px);gap:12px}
+html[data-layout="landscape"][data-short="true"] #home .brand{font-size:clamp(32px,17vh,90px);margin:4px 0 10px}
+html[data-layout="landscape"][data-short="true"] #home .hero-art{display:none}
+html[data-layout="landscape"][data-short="true"] #home .menu-right{gap:4px}
+html[data-layout="landscape"][data-short="true"] #home .menu-right button{min-height:clamp(23px,8vh,40px);padding:3px 8px}
+html[data-layout="landscape"][data-short="true"] #home .smallmenu button{min-height:25px;padding:4px}
+html[data-layout="landscape"][data-short="true"] #home .menu-note{margin:0;font-size:10px}
+html[data-layout="landscape"][data-short="true"] #game:not([hidden]){grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(60px,1fr) minmax(0,min(82%,calc((var(--screen-h) - 52px)*2))) minmax(60px,1fr)}
+html[data-layout="landscape"][data-short="true"] #game .gamebar{grid-column:1/-1;grid-row:1;padding:3px 6px}
+html[data-layout="landscape"][data-short="true"] #game .meter,html[data-layout="landscape"][data-short="true"] #game .meter svg{width:44px;height:37px}
+html[data-layout="landscape"][data-short="true"] #game .timebox{padding:2px 5px}
+html[data-layout="landscape"][data-short="true"] #game .arena-wrap{grid-column:2;grid-row:2}
+html[data-layout="landscape"][data-short="true"] #game .touchbar{display:contents}
+html[data-layout="landscape"][data-short="true"] #game .touchbar>div{display:flex;flex-direction:column;justify-content:center;padding:5px;gap:8px;grid-row:2;background:linear-gradient(#15273b,#0b1626)}
+html[data-layout="landscape"][data-short="true"] #game .touchbar>div:first-child{grid-column:1}
+html[data-layout="landscape"][data-short="true"] #game .touchbar>div:last-child{grid-column:3}
+html[data-layout="landscape"][data-short="true"] #game .touchbar button{width:100%;padding:4px 2px;height:clamp(46px,18vh,76px);min-width:0;font-size:11px}
+html[data-layout="landscape"][data-short="true"] #game .modal{padding:8px}
+html[data-layout="landscape"][data-short="true"] #game .modal h2{font-size:clamp(20px,6vh,32px)}
+html[data-layout="landscape"][data-short="true"] #game .modal p{font-size:11px;margin:4px 0}
+html[data-layout="landscape"][data-short="true"] #game .modal-buttons button{padding:5px 8px;font-size:11px}
+html[data-layout="landscape"][data-short="true"] .subscreen{padding:10px}
+html[data-layout="landscape"][data-short="true"] .screenhead{margin-bottom:8px}
+html[data-layout="landscape"][data-short="true"] .actions{margin-top:10px}
+
+
+@media(max-width:400px){
+ .level-cards,.cards:not(.skin-grid){gap:5px}
+ .worldcard .body,.level-choice{padding:5px}
+ .worldcard .body strong,.level-choice b{font-size:12px}
+ .level-choice small{font-size:10px}
+ .worldcard .lock{font-size:8px;top:3px;right:3px}
+ .game-title small,.scoreBlock small{white-space:normal}
+}
+
 </style>
-<style>
-#phone-rotate-notice{display:none}
-html.phone-portrait #phone-rotate-notice{display:flex;position:fixed;inset:0;z-index:2147483647;background:#070b16;color:#ffe183;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;gap:12px}
-html.phone-portrait #app{visibility:hidden}
-html.phone-layout,html.phone-layout body{width:100%;height:var(--phone-h,100dvh);min-height:0;overflow:hidden}
-html.phone-layout body{display:block}
-html.phone-layout #app{width:100%;max-width:none;height:100%;margin:0;padding:0}
-html.phone-layout .shell{height:100%;border:0;border-radius:0;box-shadow:none}
-html.phone-layout .footer{display:none}
-html.phone-layout .screen:not([hidden]){height:100%;overflow:auto;min-height:0}
-html.phone-layout #game:not([hidden]){display:flex;flex-direction:column;overflow:hidden}
-html.phone-layout .gamebar{flex:none;padding:3px max(8px,env(safe-area-inset-right)) 3px max(8px,env(safe-area-inset-left));grid-template-columns:1fr 1.1fr 1fr;gap:6px}
-html.phone-layout .timebox{padding:2px 6px;grid-template-columns:44px 1fr}
-html.phone-layout .meter,html.phone-layout .meter svg{width:44px;height:35px}
-html.phone-layout .arena-wrap{flex:1;min-height:0;width:100%}
-html.phone-layout #arena{width:100%;height:100%;aspect-ratio:auto}
-html.phone-layout .touchbar{flex:none;padding:4px max(8px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
-html.phone-layout .touchbar button{height:34px}
-html.phone-layout .menu{min-height:0;grid-template-columns:1fr 1fr;padding:12px 24px}
-html.phone-layout .hero-art{display:none}
-html.phone-layout .brand{font-size:clamp(40px,8vw,70px)}
-html.phone-layout .menu-right{gap:5px}
-html.phone-layout .menu-right button{min-height:30px;padding:4px 8px}
-</style></head>
+</head>
 <body><div id="app"><div class="shell">
 <section id="home" class="screen menu">
  <div><div class="kicker">THE CHRONICLE • SOLO ADVENTURE</div><div class="brand"><span>TIME</span><span>THIEF<span style="display:inline;font-size:.5em;vertical-align:middle">⌛</span></span></div><p class="subtitle">STEAL. SURVIVE. ESCAPE.</p><p class="tagline">Time is your life. Explore forgotten worlds, take time from enemies and find the way out before your clock stops.</p><canvas id="heroArt" class="hero-art" width="176" height="120" aria-hidden="true"></canvas></div>
@@ -50,7 +135,7 @@ html.phone-layout .menu-right button{min-height:30px;padding:4px 8px}
 <section id="skins" class="screen subscreen" hidden><div class="screenhead"><div><div class="kicker">CUSTOMIZATION</div><h2>Choose your thief</h2><p>All characters have the same abilities. Make the adventure yours.</p></div><button data-action="back">← Back</button></div><div id="skinCards" class="cards skin-grid"></div><div class="actions"><button class="primary" data-action="worlds">Choose world →</button></div></section>
 <section id="scores" class="screen subscreen" hidden><div class="screenhead"><div><div class="kicker">LOCAL RECORDS</div><h2>Hall of time</h2><p>Personal bests saved on this device.</p></div><button data-action="home">← Menu</button></div><div id="scoreList"></div><div class="actions"><button class="primary" data-action="worlds">Play again</button></div></section>
 <section id="guide" class="screen subscreen" hidden><div class="screenhead"><div><div class="kicker">FIELD GUIDE</div><h2>How to play</h2><p>Every second counts.</p></div><button data-action="home">← Menu</button></div><div class="tutorial-box"><video id="guideVideo" controls playsinline preload="metadata" aria-label="Captioned Time Thief gameplay tutorial"></video><div class="tutorial-actions"><button data-action="replayVideo">↻ Replay tutorial</button><button class="primary" data-action="worlds">Skip to world selection →</button></div><p class="muted">Captioned walkthrough • 48 seconds • play, pause, seek or replay</p></div><div class="guide"><article><h3>01 • Time is life</h3><p>Your clock begins at 30 seconds. Traps and attacks drain it. Zero means game over.</p></article><article><h3>02 • Fight & steal</h3><p>Face a rival and press the steal key to take time. Defeat enemies to earn bonus time.</p></article><article><h3>03 • Explore</h3><p>Collect golden time crystals, cyan shields, speed boosts and temporary magic blades. Jump around solid structures.</p></article><article><h3>04 • Escape</h3><p>Clear each region’s rivals to open its gate. Find the hidden rift in the final region. Defeat the boss in each world’s third level.</p></article><article><h3>05 • Checkpoints</h3><p>Activate amber lanterns. One simulated ad revive per level restores time at your last checkpoint. Points are for records only.</p></article><article><h3>06 • Controls</h3><p id="guideKeys">A/D or ←/→ move, Space/W/↑ jump, X/E steal, P/Esc pause. Touch buttons also work.</p></article></div><div class="actions"><button class="primary" data-action="worlds">Ready to play</button></div></section>
-<section id="settings" class="screen subscreen" hidden><div class="screenhead"><div><div class="kicker">PREFERENCES</div><h2>Settings</h2><p>Make the game comfortable to play.</p></div><button data-action="back">← Back</button></div><div class="settings"><div class="setting"><h3>Audio</h3><label>Background music <input id="musicOn" type="checkbox" checked></label><label>Music volume <input id="musicVolume" type="range" min="0" max="100"></label><label>Sound effects <input id="sfxOn" type="checkbox" checked></label><label>Effects volume <input id="sfxVolume" type="range" min="0" max="100"></label><p class="muted">Music starts after your first click or keypress, as required by browsers.</p></div><div class="setting"><h3>Accessibility</h3><label>Reduce motion & particles <input id="reduceMotion" type="checkbox"></label><label>High contrast HUD <input id="contrast" type="checkbox"></label><label>Show gameplay hints <input id="hints" type="checkbox" checked></label><p class="muted">Touch controls are always available.</p></div><div class="setting"><h3>Keyboard controls</h3><div id="keyRows"></div><p id="keyNotice" class="muted">Select a key to remap it. Arrow keys and common alternatives remain available unless assigned elsewhere.</p><button data-action="resetKeys">Restore default keys</button></div><div class="setting"><h3>Display</h3><button data-action="fullscreen">Toggle fullscreen</button><p class="muted">On mobile, landscape orientation gives you a wider view of the world.</p></div></div></section>
+<section id="settings" class="screen subscreen" hidden><div class="screenhead"><div><div class="kicker">PREFERENCES</div><h2>Settings</h2><p>Make the game comfortable to play.</p></div><button data-action="back">← Back</button></div><div class="settings"><div class="setting"><h3>Audio</h3><label>Background music <input id="musicOn" type="checkbox" checked></label><label>Music volume <input id="musicVolume" type="range" min="0" max="100"></label><label>Sound effects <input id="sfxOn" type="checkbox" checked></label><label>Effects volume <input id="sfxVolume" type="range" min="0" max="100"></label><p class="muted">Music starts after your first click or keypress, as required by browsers.</p></div><div class="setting"><h3>Accessibility</h3><label>Reduce motion & particles <input id="reduceMotion" type="checkbox"></label><label>High contrast HUD <input id="contrast" type="checkbox"></label><label>Show gameplay hints <input id="hints" type="checkbox" checked></label><p class="muted">Touch controls are always available.</p></div><div class="setting"><h3>Keyboard controls</h3><div id="keyRows"></div><p id="keyNotice" class="muted">Select a key to remap it. Arrow keys and common alternatives remain available unless assigned elsewhere.</p><button data-action="resetKeys">Restore default keys</button></div><div class="setting"><h3>Display</h3><button data-action="fullscreen">Toggle fullscreen</button><p class="muted">Play in portrait or landscape. The layout adjusts automatically to your screen.</p></div></div></section>
 <section id="game" class="screen" hidden><div class="gamebar"><div class="game-title" id="gameWorld">FOREST<small>WORLD 1 / 3</small></div><div class="timebox" id="timebox"><div class="meter" aria-hidden="true"><svg viewBox="0 0 80 66"><path d="M 10 55 A 30 30 0 1 1 70 55" fill="none" stroke="#30455c" stroke-width="8" stroke-linecap="round" pathLength="100"/><path id="gauge" d="M 10 55 A 30 30 0 1 1 70 55" fill="none" stroke="#77f9ab" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="50 100"/><path id="needle" d="M40 40 L52 18" stroke="#ffe799" stroke-width="2.7" stroke-linecap="round"/><circle cx="40" cy="40" r="4" fill="#ffe799"/><text x="40" y="63" text-anchor="middle">TIME</text></svg></div><div class="timeInfo"><strong id="timeText">30.0s</strong><small>TIME IS LIFE</small></div></div><div class="gbar-right"><div class="scoreBlock"><span id="score">0</span> pts<small id="best">BEST 0</small></div><button id="gameMusic" data-action="music" title="Toggle background music" aria-label="Toggle background music">♫</button><button data-action="pause" aria-label="Pause game">Ⅱ</button></div></div>
 <div class="arena-wrap"><canvas id="arena" width="960" height="480" tabindex="0" aria-label="Time Thief game arena"></canvas><div class="mission"><span id="objective">Defeat rivals</span><span id="status">STEAL READY</span></div><div id="overlay" class="overlay" hidden><div class="modal"><div id="modalTag" class="kicker"></div><h2 id="modalTitle"></h2><div id="modalInfo"></div><div class="modal-buttons" id="modalButtons"></div></div></div></div>
 <div class="touchbar"><div><button data-key="left" aria-label="Move left">◀<small id="leftLabel">A / ←</small></button><button data-key="right" aria-label="Move right">▶<small id="rightLabel">D / →</small></button></div><div><button data-key="jump">JUMP<small id="jumpLabel">SPACE</small></button><button data-key="attack" class="steal">STEAL<small id="attackLabel">X</small></button></div></div></section>
@@ -356,29 +441,32 @@ for(const b of document.querySelectorAll('[data-key]')){b.addEventListener('poin
 canvas.addEventListener('pointerdown',()=>{if(mode==='play')focusArena()});
 window.addEventListener('blur',()=>{clearInputs();if(current==='game'&&mode==='play')pauseMenu()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInputs();if(current==='game'&&mode==='play')pauseMenu()}updateAudio()});
-let last=performance.now(),acc=0;function frame(now){let delta=clamp((now-last)/1000,0,.12);last=now;if(current==='game'&&mode==='play'&&!document.documentElement.classList.contains('phone-portrait')){acc+=delta;while(acc>=1/120){physics(1/120);acc-=1/120;if(mode!=='play'){acc=0;break}}draw();updateHud()}else{acc=0;if(current==='game'&&run)updateHud()}requestAnimationFrame(frame)}
+let last=performance.now(),acc=0;function frame(now){let delta=clamp((now-last)/1000,0,.12);last=now;if(current==='game'&&mode==='play'){acc+=delta;while(acc>=1/120){physics(1/120);acc-=1/120;if(mode!=='play'){acc=0;break}}draw();updateHud()}else{acc=0;if(current==='game'&&run)updateHud()}requestAnimationFrame(frame)}
 // Public game state is kept local to this page; no network or account required.
 showScreen('home');setLabels();requestAnimationFrame(frame);
-</script><div id="phone-rotate-notice" role="status"><strong style="font-size:26px">↻ Rotate your phone</strong><span>Turn your phone sideways to play Time Thief.</span></div>
-<script>
+</script><script>
 (function(){
- const phone=/iPhone|iPod|Android.*Mobile|Windows Phone/i.test(navigator.userAgent)||navigator.userAgentData?.mobile===true;
- if(!phone)return;
- const root=document.documentElement, app=document.getElementById('app');
- const mq=matchMedia('(orientation: portrait)');
- function sync(){
-   const portrait=mq.matches;
-   root.classList.toggle('phone-portrait',portrait);
-   root.classList.toggle('phone-layout',!portrait);
-   root.style.setProperty('--phone-h',Math.round(window.visualViewport?.height||window.innerHeight)+'px');
-   app.inert=portrait;
-   if(!portrait)window.scrollTo(0,0);
- }
- function refresh(){sync();requestAnimationFrame(sync);setTimeout(sync,250);}
- if(mq.addEventListener)mq.addEventListener('change',refresh);else mq.addListener(refresh);
- window.addEventListener('resize',refresh);
- window.addEventListener('orientationchange',refresh);
- window.visualViewport?.addEventListener('resize',sync);
- refresh();
+  const root=document.documentElement;
+  let raf=0;
+  function fit(){
+    const vv=window.visualViewport;
+    const width=Math.round(vv && vv.scale===1 ? vv.width : window.innerWidth);
+    const height=Math.round(vv && vv.scale===1 ? vv.height : window.innerHeight);
+    if(width>0&&height>0){
+      root.style.setProperty('--screen-w',width+'px');
+      root.style.setProperty('--screen-h',height+'px');
+      root.dataset.layout = width > height ? 'landscape' : 'portrait';
+      root.dataset.short = String(height <= 580);
+    }
+  }
+  function schedule(){cancelAnimationFrame(raf);raf=requestAnimationFrame(fit)}
+  function orientation(){schedule();[80,200,450].forEach(ms=>setTimeout(schedule,ms))}
+  window.addEventListener('resize',schedule,{passive:true});
+  window.addEventListener('orientationchange',orientation,{passive:true});
+  window.visualViewport?.addEventListener('resize',schedule,{passive:true});
+  document.addEventListener('fullscreenchange',orientation);
+  window.addEventListener('pageshow',orientation);
+  fit();
 })();
-</script></body></html>
+</script>
+</body></html>
